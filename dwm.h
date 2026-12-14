@@ -112,41 +112,24 @@ static Picture draw_picture_create_resized(
 /* Drawing functions */
 static void draw_rect(
     Draw *ctx,
-    int32 x,
-    int32 y,
-    int32 w,
-    int32 h,
+    int32 x, int32 y,
+    int32 w, int32 h,
     int32 filled,
     int32 invert
 );
 static int32 draw_text(
     Draw *ctx,
-    int32 x,
-    int32 y,
-    int32 w,
-    int32 h,
+    int32 x, int32 y,
+    int32 w, int32 h,
     int32 lpad,
     char *text,
     int32 invert
 );
-static void draw_pic(
-    Draw *ctx,
-    int32 x,
-    int32 y,
-    int32 w,
-    int32 h,
-    Picture pic
-);
+static void draw_pic(Draw *ctx,
+                     int32 x, int32 y, int32 w, int32 h, Picture pic);
 
 /* Map functions */
-static void draw_map(
-    Draw *ctx,
-    Window win,
-    int32 x,
-    int32 y,
-    int32 w,
-    int32 h
-);
+static void draw_map(Draw *ctx, Window win, int32 x, int32 y, int32 w, int32 h);
 
 #define BUTTONMASK (ButtonPressMask|ButtonReleaseMask)
 #define CLEANMASK(mask)              \

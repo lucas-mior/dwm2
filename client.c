@@ -556,14 +556,8 @@ client_pop(Client *client) {
 }
 
 void
-client_resize(
-    Client *client,
-    int32 x,
-    int32 y,
-    int32 w,
-    int32 h,
-    bool interact
-) {
+client_resize(Client *client, int32 x, int32 y, int32 w, int32 h,
+              bool interact) {
     if (client_apply_size_hints(client, &x, &y, &w, &h, interact)) {
         client_resize_apply(client, x, y, w, h);
     }
