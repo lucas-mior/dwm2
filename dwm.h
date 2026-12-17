@@ -406,14 +406,8 @@ static Atom client_get_atom_property(Client *, Atom);
 static Client *client_next_tiled(Client *);
 static bool client_is_visible(Client *);
 static bool client_send_event(Client *, Atom);
-static int32 client_apply_size_hints(
-    Client *,
-    int32 *,
-    int32 *,
-    int32 *,
-    int32 *,
-    bool
-);
+static int32 client_apply_size_hints(Client *,
+                                     int32 *, int32 *, int32 *, int32 *, bool);
 static int32 client_pixels_height(Client *);
 static int32 client_pixels_width(Client *);
 static void client_apply_rules(Client *);
