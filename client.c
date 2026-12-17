@@ -702,8 +702,8 @@ client_set_fullscreen(Client *client, bool fullscreen) {
                         XA_ATOM, 32, PropModeReplace, (uchar *)0, 0);
         client->is_fullscreen = false;
         if (client->is_fake_fullscreen) {
-            client_resize_apply(client, client->x, client->y, client->w,
-                                client->h);
+            client_resize_apply(client,
+                                client->x, client->y, client->w, client->h);
             monitor_arrange(client->monitor);
             return;
         }
