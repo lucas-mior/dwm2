@@ -693,8 +693,8 @@ client_set_fullscreen(Client *client, bool fullscreen) {
         client->border_pixels = 0;
         client->is_floating = true;
 
-        client_resize_apply(client, client->monitor->mon_x,
-                            client->monitor->mon_y,
+        client_resize_apply(client,
+                            client->monitor->mon_x, client->monitor->mon_y,
                             client->monitor->mon_w, client->monitor->mon_h);
         XRaiseWindow(display, client->window);
     } else if (!fullscreen && client->is_fullscreen) {
