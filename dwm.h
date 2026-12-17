@@ -117,14 +117,8 @@ static void draw_rect(
     int32 filled,
     int32 invert
 );
-static int32 draw_text(
-    Draw *ctx,
-    int32 x, int32 y,
-    int32 w, int32 h,
-    int32 lpad,
-    char *text,
-    int32 invert
-);
+static int32 draw_text(Draw *, int32 x, int32 y, int32 w, int32 h, int32 lpad,
+                       char *, int32 invert);
 static void draw_pic(Draw *ctx,
                      int32 x, int32 y, int32 w, int32 h, Picture pic);
 
