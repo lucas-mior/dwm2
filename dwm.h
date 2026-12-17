@@ -119,8 +119,7 @@ static void draw_rect(
 );
 static int32 draw_text(Draw *, int32 x, int32 y, int32 w, int32 h, int32 lpad,
                        char *, int32 invert);
-static void draw_pic(Draw *ctx,
-                     int32 x, int32 y, int32 w, int32 h, Picture pic);
+static void draw_pic(Draw *, int32 x, int32 y, int32 w, int32 h, Picture);
 
 /* Map functions */
 static void draw_map(Draw *ctx, Window win, int32 x, int32 y, int32 w, int32 h);
