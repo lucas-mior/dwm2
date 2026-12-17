@@ -66,63 +66,43 @@ typedef struct Draw {
 } Draw;
 
 /* Drawable abstraction */
-static Draw *draw_create(
-    Display *dpy,
-    int32 screen_number,
-    Window root_window,
-    int32 w,
-    int32 h,
-    Visual *draw_visual,
-    int32 draw_depth,
-    Colormap cmap
-);
-static void draw_resize(Draw *, int32, int32);
+static Draw *draw_create(Display *, int32 screen_number, Window,
+                         int32 w, int32 h, Visual *, int32 draw_depth,
+                         Colormap);
+static void draw_resize(Draw *, int32 w, int32 h);
 static void draw_free(Draw *);
 
 /* DwmFont abstraction */
-static DwmFont *draw_fontset_create(Draw *ctx, char *fonts[], int64 fontcount);
-static void draw_fontset_free(DwmFont *font);
-static int32 draw_fontset_getwidth(Draw *ctx, char *text);
-static int32 draw_fontset_getwidth_clamp(Draw *ctx, char *text, int32 n);
-static void draw_font_getexts(DwmFont *font, char *text, int32 len,
-                              int32 *w, int32 *h);
+static DwmFont *draw_fontset_create(Draw *, char *[], int64);
+static void draw_fontset_free(DwmFont *);
+static int32 draw_fontset_getwidth(Draw *, char *);
+static int32 draw_fontset_getwidth_clamp(Draw *, char *, int32);
+static void draw_font_getexts(DwmFont *, char *, int32, int32 *w, int32 *h);
 
 /* Colorscheme abstraction */
-static void draw_clr_create(Draw *ctx, XftColor *dest,
-                            char *clrname, uint32 alpha);
-static XftColor *draw_scm_create(Draw *ctx, char *clrnames[], uint32 alphas[],
-                                 int64 clrcount);
+static void draw_clr_create(Draw *, XftColor *, char *, uint32);
+static XftColor *draw_scm_create(Draw *, char *[], uint32 [], int64);
 
 /* Cursor abstraction */
-static Cursor draw_cur_create(Draw *ctx, int32 shape);
+static Cursor draw_cur_create(Draw *, int32);
 
 /* Drawing context manipulation */
-static void draw_setfontset(Draw *ctx, DwmFont *set);
-static void draw_setscheme(Draw *ctx, XftColor *scm);
+static void draw_setfontset(Draw *, DwmFont *);
+static void draw_setscheme(Draw *, XftColor *);
 
-static Picture draw_picture_create_resized(
-    Draw *ctx,
-    uint32 *src,
-    int32 src_w,
-    int32 src_h,
-    int32 dst_w,
-    int32 dst_h
-);
+static Picture draw_picture_create_resized(Draw *, uint32 *,
+                                           int32 src_w, int32 src_h,
+                                           int32 dst_w, int32 dst_h);
 
 /* Drawing functions */
-static void draw_rect(
-    Draw *ctx,
-    int32 x, int32 y,
-    int32 w, int32 h,
-    int32 filled,
-    int32 invert
-);
+static void draw_rect(Draw *, int32 x, int32 y, int32 w, int32 h,
+                      int32 filled, int32 invert);
 static int32 draw_text(Draw *, int32 x, int32 y, int32 w, int32 h, int32 lpad,
                        char *, int32 invert);
 static void draw_pic(Draw *, int32 x, int32 y, int32 w, int32 h, Picture);
 
 /* Map functions */
-static void draw_map(Draw *ctx, Window win, int32 x, int32 y, int32 w, int32 h);
+static void draw_map(Draw *, Window, int32 x, int32 y, int32 w, int32 h);
 
 #define BUTTONMASK (ButtonPressMask|ButtonReleaseMask)
 #define CLEANMASK(mask)              \
@@ -416,8 +396,8 @@ static void client_free_icon(Client *);
 static void client_grab_buttons(Client *, bool);
 static void client_new(Window, XWindowAttributes *);
 static void client_pop(Client *);
-static void client_resize(Client *, int32, int32, int32, int32, bool);
-static void client_resize_apply(Client *, int32, int32, int32, int32);
+static void client_resize(Client *, int32 x, int32 y, int32 w, int32 h, bool);
+static void client_resize_apply(Client *, int32 x, int32 y, int32 w, int32 h);
 static void client_send_monitor(Client *, Monitor *);
 static void client_set_client_state(Client *, int64);
 static void client_set_client_tag_prop(Client *);
@@ -448,7 +428,7 @@ static void monitor_restore_pertag(Monitor *, Pertag *);
 
 static Monitor *monitor_create(void);
 static Monitor *monitor_from_direction(int32);
-static Monitor *monitor_from_rectangle(int32, int32, int32, int32);
+static Monitor *monitor_from_rectangle(int32 x, int32 y, int32 w, int32 h);
 
 static Monitor *window_to_monitor(Window);
 static Client *window_to_client(Window);
@@ -456,7 +436,7 @@ static int32 window_text_property(Window, Atom, char *, int32);
 static int64 window_state(Window);
 
 static void set_layout(Layout *);
-static int32 get_root_pointer(int32 *, int32 *);
+static int32 get_root_pointer(int32 *x, int32 *y);
 static int32 get_text_pixels(char *);
 static int32 update_geometry(void);
 static void configure_bars_windows(void);
