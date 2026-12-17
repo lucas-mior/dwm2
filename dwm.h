@@ -76,8 +76,8 @@ static Draw *draw_create(
     int32 draw_depth,
     Colormap cmap
 );
-static void draw_resize(Draw *ctx, int32 w, int32 h);
-static void draw_free(Draw *ctx);
+static void draw_resize(Draw *, int32, int32);
+static void draw_free(Draw *);
 
 /* DwmFont abstraction */
 static DwmFont *draw_fontset_create(Draw *ctx, char *fonts[], int64 fontcount);
