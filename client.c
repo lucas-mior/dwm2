@@ -683,8 +683,8 @@ client_set_fullscreen(Client *client, bool fullscreen) {
                         (uchar *)&net_atoms[NET_WM_STATE_FULLSCREEN], 1);
         client->is_fullscreen = true;
         if (client->is_fake_fullscreen) {
-            client_resize_apply(client, client->x, client->y, client->w,
-                                client->h);
+            client_resize_apply(client,
+                                client->x, client->y, client->w, client->h);
             monitor_arrange(client->monitor);
             return;
         }
