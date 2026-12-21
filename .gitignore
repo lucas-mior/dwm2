@@ -17,3 +17,4 @@ cmeta
 *.bin
 *.bin
 .cache
+cbase/cdepends
