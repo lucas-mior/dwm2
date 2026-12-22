@@ -645,8 +645,9 @@ draw_text(Draw *ctx,
                     is_combo = true;
                 } else if (cp == zero_width_non_joiner) {
                     is_combo = true;
-                } else if ((cp >= variation_selector_min)
-                           && (cp <= variation_selector_max)) {
+                } else if (BETWEEN(cp,
+                                   variation_selector_min,
+                                   variation_selector_max)) {
                     is_combo = true;
                 } else if ((cp >= emoji_modifier_min)
                            && (cp <= emoji_modifier_max)) {
