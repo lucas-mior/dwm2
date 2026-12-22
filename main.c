@@ -335,8 +335,8 @@ monitor_layout_columns(Monitor *monitor) {
     }
     if (number_tiled == 0) {
         return;
-
     }
+
     if (number_tiled > 0) {
         SNPRINTF(monitor->layout_symbol, "|%d|", number_tiled);
     }
@@ -498,6 +498,7 @@ monitor_layout_tile(Monitor *monitor) {
     if (number_tiled == 0) {
         return;
     }
+
     if (number_tiled > 0) {
         SNPRINTF(monitor->layout_symbol, "=%d|", number_tiled);
     }
@@ -714,6 +715,7 @@ window_text_property(Window window, Atom atom, char *text, int32 size) {
     if ((text == NULL) || (size <= 0)) {
         return 0;
     }
+
     text[0] = '\0';
 
     success = XGetTextProperty(display, window, &text_property, atom);

@@ -227,8 +227,8 @@ handler_expose(XEvent *event) {
 
     if (expose_event->count > 0) {
         return;
-
     }
+
     if ((monitor = window_to_monitor(expose_event->window))) {
         monitor_draw_bars(monitor);
     }
