@@ -1004,7 +1004,7 @@ status_get_signal_number(StatusBar *status_bar, int32 button_x) {
     for (int32 i = 0; i < status_bar->number_blocks; i += 1) {
         BlockSignal *block = &status_bar->blocks_signal[i];
 
-        if (block->min_x <= button_x && button_x <= block->max_x) {
+        if (BETWEEN(button_x, block->min_x, block->max_x)) {
             status_signal = block->signal;
             break;
         }
