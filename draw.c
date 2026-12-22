@@ -342,6 +342,7 @@ draw_picture_create_resized(Draw *ctx,
         imlib_free_image_and_decache();
         if (scaled == NULL) {
             return None;
+
         }
         imlib_context_set_image(scaled);
         imlib_image_set_has_alpha(1);
@@ -455,6 +456,7 @@ draw_text(Draw *ctx,
 
     if (ctx == NULL) {
         return 0;
+
     }
     if (render) {
         if ((ctx->scheme == NULL) || (w <= 0) || (h <= 0) || (lpad < 0)) {

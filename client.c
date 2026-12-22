@@ -687,6 +687,7 @@ client_set_fullscreen(Client *client, bool fullscreen) {
                                 client->x, client->y, client->w, client->h);
             monitor_arrange(client->monitor);
             return;
+
         }
         client->was_floating = client->is_floating;
         client->fullscreen_border_pixels = client->border_pixels;
@@ -706,6 +707,7 @@ client_set_fullscreen(Client *client, bool fullscreen) {
                                 client->x, client->y, client->w, client->h);
             monitor_arrange(client->monitor);
             return;
+
         }
         client->is_floating = client->was_floating;
         client->border_pixels = client->fullscreen_border_pixels;
@@ -1007,6 +1009,7 @@ client_update_icon(Client *client) {
             if (w >= 16384 || h >= 16384) {
                 XFree(prop_return);
                 return;
+
             }
             if ((area_find = w*h) > (end - pointer)) {
                 break;
@@ -1037,6 +1040,7 @@ client_update_icon(Client *client) {
             if (w >= 16384 || h >= 16384) {
                 XFree(prop_return);
                 return;
+
             }
             if ((area_find = w*h) > (end - pointer)) {
                 break;
