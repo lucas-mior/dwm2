@@ -117,8 +117,8 @@ xfont_create(Draw *ctx, char *fontname, FcPattern *fontpattern) {
          * FcNameParse; using the latter results in the desired fallback
          * behaviour whereas the former just results in missing-character
          * rectangles being drawn, at least with some fonts. */
-        if ((xfont = XftFontOpenName(ctx->dpy, ctx->screen, fontname))
-            == NULL) {
+        if ((xfont = XftFontOpenName(ctx->dpy, ctx->screen,
+                                     fontname)) == NULL) {
             error("Error: cannot load font from name: '%s'.\n", fontname);
             return NULL;
         }
