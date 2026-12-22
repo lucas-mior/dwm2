@@ -679,7 +679,7 @@ draw_text(Draw *ctx,
             }
         }
 
-        if (chunk_len == 0) {
+        if (chunk_len <= 0) {
             chunk_len = utf8charlen;
         }
 
