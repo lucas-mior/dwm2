@@ -652,7 +652,7 @@ draw_text(Draw *ctx,
                 } else if (BETWEEN(cp,
                                    emoji_modifier_min, emoji_modifier_max)) {
                     is_combo = true;
-                } else if ((cp >= tag_char_min) && (cp <= tag_char_max)) {
+                } else if (BETWEEN(cp, tag_char_min, tag_char_max)) {
                     is_combo = true;
                 }
 
