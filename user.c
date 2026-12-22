@@ -527,7 +527,7 @@ user_set_master_fact(union Arg *arg) {
         factor = arg->f - 1.0f;
     }
 
-    if (factor < 0.05f || factor > 0.95f) {
+    if (BETWEEN(factor, 0.05f, 0.95f)) {
         return;
     }
 
