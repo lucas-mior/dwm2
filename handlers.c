@@ -387,6 +387,7 @@ int32
 handler_xerror(Display *error_display, XErrorEvent *error_event) {
     uchar error_code = error_event->error_code;
     uchar request_code = error_event->request_code;
+
     (void)error_display;
 
     if (error_code == BadWindow) {

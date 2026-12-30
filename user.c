@@ -12,6 +12,7 @@ user_alt_tab(union Arg *arg) {
     Client *client;
     bool grabbed = false;
     int32 grab_status = 1000;
+
     (void)arg;
 
     if (all_clients == NULL) {
