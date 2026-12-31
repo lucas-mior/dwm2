@@ -266,6 +266,7 @@ client_detach_stack(Client *client) {
 void
 client_focus(Client *client) {
     Client *selected = live_monitor->selected_client;
+
     if ((client == NULL) || !client_is_visible(client)) {
         for (client = live_monitor->stack; client && !client_is_visible(client);
              client = client->stack_next) {
@@ -814,6 +815,7 @@ client_set_urgent(Client *client, bool urgent) {
 void
 client_show_hide(Client *client) {
     Monitor *mon;
+
     if (client == NULL) {
         return;
     }
